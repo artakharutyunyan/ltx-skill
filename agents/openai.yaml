@@ -1,0 +1,16 @@
+# Agent runtime manifest for Codex-style hosts.
+# Claude Code and similar hosts read SKILL.md / skills/*/SKILL.md directly
+# and do not require this file.
+name: ltx-skill
+description: >
+  Directs LTX audio-video generation (2.3 and 2.5 lines) across the
+  hosted API, ComfyUI, and local inference. Routes through interview,
+  prompt compilation, generation, review, and retake. Entry point:
+  SKILL.md.
+entrypoint: SKILL.md
+skills_dir: skills/
+references_dir: references/
+schemas_dir: schemas/
+requires:
+  python: ">=3.9"
+network: false

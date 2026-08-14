@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltx-skill.local/schemas/shot-contract.schema.json",
+  "title": "ShotContract",
+  "description": "The Director's Read decisions for one narrative shot, or a functional-shot exemption. See references/directors-read.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["shotId", "functional"],
+  "oneOf": [
+    {
+      "properties": { "functional": { "const": true } },
+      "required": ["functionalDescription"]
+    },
+    {
+      "properties": { "functional": { "const": false } },
+      "required": [
+        "function", "turn", "pov", "powerShift", "objective",
+        "obstacleTactic", "contradiction", "suppressedBehavior",
+        "nonTransferableDetail", "genreRefusal"
+      ]
+    }
+  ],
+  "properties": {
+    "shotId": { "type": "string", "minLength": 1 },
+    "functional": { "type": "boolean" },
+    "functionalDescription": { "type": "string" },
+    "function": { "type": "string", "minLength": 1 },
+    "turn": { "type": "string", "minLength": 1 },
+    "pov": { "type": "string", "minLength": 1 },
+    "powerShift": { "type": "string", "minLength": 1 },
+    "objective": { "type": "string", "minLength": 1 },
+    "obstacleTactic": { "type": "string", "minLength": 1 },
+    "contradiction": { "type": "string", "minLength": 1 },
+    "suppressedBehavior": { "type": "string", "minLength": 1 },
+    "nonTransferableDetail": { "type": "string", "minLength": 1 },
+    "genreRefusal": { "type": "string", "minLength": 1 }
+  }
+}

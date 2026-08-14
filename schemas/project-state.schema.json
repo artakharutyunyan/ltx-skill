@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltx-skill.local/schemas/project-state.schema.json",
+  "title": "ProjectState",
+  "description": "Continuity state for a multi-clip sequence. Canon comes only from accepted takes; see references/sequence-state.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["projectId", "version", "clips", "identityLocks", "updatedAt"],
+  "properties": {
+    "projectId": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "enum": ["2.3", "2.5"] },
+    "clips": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/clipState" }
+    },
+    "identityLocks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/identityLock" }
+    },
+    "rejectedTakes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/rejectedTake" }
+    },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  },
+  "$defs": {
+    "clipState": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clipId", "status", "endState"],
+      "properties": {
+        "clipId": { "type": "string", "minLength": 1 },
+        "status": { "type": "string", "enum": ["canon", "provisional", "rejected"] },
+        "endState": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "position": { "type": "string" },
+            "pose": { "type": "string" },
+            "wardrobe": { "type": "string" },
+            "props": { "type": "string" },
+            "lightingTimeOfDay": { "type": "string" },
+            "lastDialogueLine": { "type": ["string", "null"] }
+          }
+        },
+        "lastFrameRef": { "type": ["string", "null"], "description": "Path/URL to the extracted last frame, see references/first-last-frame.md" }
+      }
+    },
+    "identityLock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["character", "dimension"],
+      "properties": {
+        "character": { "type": "string", "minLength": 1 },
+        "dimension": {
+          "type": "string",
+          "enum": ["identity", "wardrobe", "environment", "motion", "style", "audioTimbre"]
+        },
+        "ownerAssetId": { "type": ["string", "null"] }
+      }
+    },
+    "rejectedTake": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clipId", "reason"],
+      "properties": {
+        "clipId": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "changedVariable": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

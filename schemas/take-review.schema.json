@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltx-skill.local/schemas/take-review.schema.json",
+  "title": "TakeReview",
+  "description": "Review outcome for one generated take. See skills/ltx-retake and skills/ltx-troubleshoot.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["takeId", "clipId", "status", "matchesBrief"],
+  "properties": {
+    "takeId": { "type": "string", "minLength": 1 },
+    "clipId": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["accepted", "rejected", "pending"] },
+    "matchesBrief": { "type": "boolean" },
+    "flaw": { "type": ["string", "null"], "description": "Precise description of what's wrong, required if status is rejected" },
+    "retakeVariableChanged": { "type": ["string", "null"] },
+    "reviewedAt": { "type": "string", "format": "date-time" }
+  },
+  "if": { "properties": { "status": { "const": "rejected" } } },
+  "then": { "required": ["flaw"] }
+}
