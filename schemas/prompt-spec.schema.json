@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltx-skill.local/schemas/prompt-spec.schema.json",
+  "title": "PromptSpec",
+  "description": "A compiled LTX prompt plus its audio-visual timeline and generation-tier choice. Output shape of skills/ltx-prompt.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "prompt", "tier", "surface"],
+  "properties": {
+    "version": { "type": "string", "enum": ["2.3", "2.5"] },
+    "prompt": { "type": "string", "minLength": 1 },
+    "tier": { "type": "string", "enum": ["fast", "distilled", "dev", "pro"] },
+    "surface": { "type": "string", "enum": ["api", "comfyui", "local"] },
+    "timeline": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/timelineEvent" }
+    },
+    "references": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/referenceAsset" }
+    },
+    "shotContractRef": { "type": ["string", "null"], "description": "Identifier of the associated shot-contract, if narrative" }
+  },
+  "$defs": {
+    "timelineEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time", "visual"],
+      "properties": {
+        "time": { "type": "string", "pattern": "^\\d+(\\.\\d+)?s?-\\d+(\\.\\d+)?s?$" },
+        "visual": { "type": "string", "minLength": 1 },
+        "camera": { "type": ["string", "null"] },
+        "dialogue": { "type": ["string", "null"] },
+        "sound": { "type": ["string", "null"] }
+      }
+    },
+    "referenceAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assetId", "type", "dimension"],
+      "properties": {
+        "assetId": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "enum": ["image", "video", "audio"] },
+        "dimension": {
+          "type": "string",
+          "enum": ["identity", "wardrobe", "environment", "motion", "style", "audioTimbre"]
+        }
+      }
+    }
+  }
+}

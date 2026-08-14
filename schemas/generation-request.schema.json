@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ltx-skill.local/schemas/generation-request.schema.json",
+  "title": "GenerationRequest",
+  "description": "A compiled hosted-API request. Output of scripts/compile_api_request.py; see references/api-status.md and references/model-surface-matrix.md for the facts this validates against.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["model", "mode", "prompt"],
+  "properties": {
+    "model": {
+      "type": "string",
+      "enum": ["ltx-2-3-fast", "ltx-2-3-pro", "ltx-2-5-fast", "ltx-2-5-pro"]
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["t2v", "i2v", "a2v", "retake", "extend", "reframe", "hdr_upscale"]
+    },
+    "prompt": { "type": "string", "minLength": 1 },
+    "resolution": {
+      "type": "string",
+      "enum": ["720p", "1080p", "1440p", "4k"]
+    },
+    "autoDuration": { "type": "boolean", "default": false },
+    "durationSeconds": { "type": "number", "exclusiveMinimum": 0, "maximum": 20 },
+    "referenceAssets": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sourceJobId": {
+      "type": ["string", "null"],
+      "description": "Required for retake/extend/reframe/hdr_upscale — the job/output being operated on."
+    },
+    "async": { "type": "boolean", "default": true },
+    "live": {
+      "type": "boolean",
+      "default": false,
+      "description": "Must be explicitly true, alongside LTX_API_KEY, for the request to actually be sent. See SECURITY.md."
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "mode": { "enum": ["retake", "extend", "reframe", "hdr_upscale"] } } },
+      "then": { "required": ["sourceJobId"] }
+    },
+    {
+      "if": { "properties": { "mode": { "const": "a2v" } } },
+      "then": {
+        "properties": { "resolution": { "const": "1080p" } }
+      }
+    }
+  ]
+}
